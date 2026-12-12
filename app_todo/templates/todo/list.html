@@ -47,9 +47,34 @@
         </a>
       </div>
     </div>
-    <div class="row">
+    <div class="row mt-3">
       <div class="col">
-        ToDo
+        {% if todos|length %}
+          <table class="table table-striped" data-bs-theme="dark">
+            <thead>
+            <tr>
+              <th>#</th>
+              <th>Дата</th>
+              <th>Заголовок</th>
+              <th>Описание</th>
+              <th>Важность</th>
+              <th>Выполнено</th>
+            </tr>
+            </thead>
+            {% for i in todos %}
+              <tr>
+                <td>{{ i.id }}</td>
+                <td>{{ i.created_at }}</td>
+                <td>{{ i.title }}</td>
+                <td>{{ i.content }}</td>
+                <td>{{ i.important }}</td>
+                <td>{{ i.is_done }}</td>
+              </tr>
+            {% endfor %}
+          </table>
+        {% else %}
+          <p>Список пуст</p>
+        {% endif %}
       </div>
     </div>
   </div>
