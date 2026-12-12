@@ -18,6 +18,10 @@
             class="nav-link {% if request.resolver_match.view_name == 'weight:details' %}active{% endif %}"
             {% if request.resolver_match.view_name == 'weight:details' %}aria-current="page"{% endif %}
             href="{% url 'weight:details' %}">Вес</a>
+          <a
+            class="nav-link {% if request.resolver_match.view_name == 'todo:list' %}active{% endif %}"
+            {% if request.resolver_match.view_name == 'todo:list' %}aria-current="page"{% endif %}
+            href="{% url 'todo:list' %}">Дела</a>
         {% endif %}
       </div>
 
