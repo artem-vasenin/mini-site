@@ -147,16 +147,17 @@ def file(request: HttpRequest) -> HttpResponse:
                     morning = float(r['morning']) if r['morning'] else None
                     evening = float(r['evening']) if r['evening'] else None
                     comment = r['comment'] if r['comment'] else None
-                    Weight.objects.update_or_create(
-                        user=request.user,
-                        date=date,
-                        defaults={
-                            'morning': morning,
-                            'evening': evening,
-                            'comment': comment,
-                        },
-                    )
-                    parsed_cnt += 1
+                    if morning or evening:
+                        Weight.objects.update_or_create(
+                            user=request.user,
+                            date=date,
+                            defaults={
+                                'morning': morning,
+                                'evening': evening,
+                                'comment': comment,
+                            },
+                        )
+                        parsed_cnt += 1
                 except Exception as e:
                     errors[r['date']] = e
                     continue

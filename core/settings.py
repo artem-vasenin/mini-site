@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'app_auth',
     'app_home',
     'app_weight',
+    'app_todo',
 ]
 
 MIDDLEWARE = [

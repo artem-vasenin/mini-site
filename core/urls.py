@@ -24,6 +24,7 @@ urlpatterns = [
     path('', include('app_home.urls')),
     path('auth/', include('app_auth.urls')),
     path('weight/', include('app_weight.urls')),
+    path('todo/', include('app_todo.urls')),
 ]
 
 if settings.DEBUG:
