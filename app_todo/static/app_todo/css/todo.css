@@ -1,0 +1,13 @@
+.done {
+    text-decoration: line-through;
+}
+.important {
+    color: #0d6efd!important;
+}
+.icon-link {
+    color: red;
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}

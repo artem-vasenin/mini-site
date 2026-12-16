@@ -1,0 +1,83 @@
+{% extends 'index.html' %}
+{% load static %}
+
+{% block title %}Задачи | Создать{% endblock %}
+{% block css %}
+  <link rel="stylesheet" href="{% static 'app_todo/css/todo.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <div class="row">
+      <div class="col pt-3">
+        <h1>Задачи и напоминания</h1>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col pt-3">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home:details' %}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'todo:list' %}">Дела</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Создать</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col">
+        <form method="post">
+          {% csrf_token %}
+
+          {{ form.non_field_errors }}
+
+          {# Название #}
+          <div class="mb-3">
+            <label for="{{ form.title.id_for_label }}" class="form-label">
+              {{ form.title.label }}
+            </label>
+
+            {{ form.title }}
+
+            {% for error in form.title.errors %}
+              <div class="text-danger">
+                {{ error }}
+              </div>
+            {% endfor %}
+          </div>
+
+          {# Описание #}
+          <div class="mb-3">
+            <label for="{{ form.content.id_for_label }}" class="form-label">
+              {{ form.content.label }}
+            </label>
+
+            {{ form.content }}
+
+            {% for error in form.content.errors %}
+              <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          {# Приоритет #}
+          <div class="form-check mb-3">
+            {{ form.important }}
+            <label for="{{ form.important.id_for_label }}" class="form-check-label">
+                {{ form.important.label }}
+            </label>
+          </div>
+
+          {# Выполнена #}
+          <div class="form-check mb-3">
+            {{ form.is_done }}
+            <label for="{{ form.is_done.id_for_label }}" class="form-check-label">
+                {{ form.is_done.label }}
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

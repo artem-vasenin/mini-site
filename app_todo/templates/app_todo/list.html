@@ -1,6 +1,10 @@
 {% extends 'index.html' %}
+{% load static %}
 
 {% block title %}Задачи{% endblock %}
+{% block css %}
+  <link rel="stylesheet" href="{% static 'app_todo/css/todo.css' %}">
+{% endblock %}
 
 {% block content %}
   <div class="container">
@@ -21,10 +25,7 @@
     </div>
     <div class="row">
       <div class="col-12">
-        <a
-          class="btn btn-success link"
-{#          href="{% url 'todo:create' %}"#}
-        >
+        <a class="btn btn-success link" href="{% url 'todo:create' %}">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="1em" height="1em">
             <path fill="white" d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z"/>
           </svg> Создать
@@ -59,16 +60,52 @@
               <th>Описание</th>
               <th>Важность</th>
               <th>Выполнено</th>
+              <th></th>
             </tr>
             </thead>
             {% for i in todos %}
               <tr>
                 <td>{{ i.id }}</td>
-                <td>{{ i.created_at }}</td>
-                <td>{{ i.title }}</td>
-                <td>{{ i.content }}</td>
-                <td>{{ i.important }}</td>
-                <td>{{ i.is_done }}</td>
+                <td class="{% if i.important %}important{% endif %}">{{ i.created_at }}</td>
+                <td
+                  class="{% if i.is_done %}done{% endif %} {% if i.important %}important{% endif %}"
+                >{{ i.title }}</td>
+                <td
+                  class="{% if i.is_done %}done{% endif %} {% if i.important %}important{% endif %}"
+                >{{ i.content }}</td>
+                <td>
+                  <form method="post" action="{% url 'todo:toggle' i.pk 'important' %}">
+                    {% csrf_token %}
+                    <input
+                      type="checkbox"
+                      class="check"
+                      {% if i.important %}checked{% endif %}
+                      onchange="this.form.requestSubmit()"
+                    >
+                  </form>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'todo:toggle' i.pk 'is_done' %}">
+                    {% csrf_token %}
+                    <input
+                      type="checkbox"
+                      class="check"
+                      {% if i.is_done %}checked{% endif %}
+                      onchange="this.form.requestSubmit()"
+                    >
+                  </form>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'todo:delete' i.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="icon-link del-btn">
+                      <svg width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                      </svg>
+                    </button>
+                  </form>
+                </td>
               </tr>
             {% endfor %}
           </table>
