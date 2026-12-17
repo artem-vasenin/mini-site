@@ -5,9 +5,14 @@
     color: #0d6efd!important;
 }
 .icon-link {
-    color: red;
     border: none;
     padding: 0;
     margin: 0;
     background: transparent;
+}
+.edit-btn {
+    color: greenyellow;
+}
+.del-btn {
+    color: red;
 }

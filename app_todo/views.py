@@ -1,6 +1,7 @@
-from django.views.generic import ListView, View, CreateView
+import csv
+from django.views.generic import ListView, View, CreateView, UpdateView
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.http import Http404, HttpRequest
+from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 
@@ -49,7 +50,41 @@ class NewTodoView(LoginRequiredMixin, CreateView):
     template_name = 'app_todo/form.html'
     success_url = reverse_lazy('todo:list')
 
-    def form_valid(self, form):
+    def form_valid(self, form: TodoForm):
         form.instance.user = self.request.user
 
         return super().form_valid(form)
+
+
+class UpdateTodoView(LoginRequiredMixin, UpdateView):
+    model = TodoModel
+    form_class = TodoForm
+    template_name = 'app_todo/form.html'
+    success_url = reverse_lazy('todo:list')
+
+    def get_queryset(self):
+        return super().get_queryset().filter(user=self.request.user)
+
+
+class ExportTodoView(LoginRequiredMixin, View):
+    http_method_names = ['get']
+
+    def get(self, request: HttpRequest) -> HttpResponse:
+        lst = TodoModel.objects.filter(user=request.user).order_by('-created_at')
+        response = HttpResponse(content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = ('attachment; filename="todo.csv"')
+        response.write("\ufeff")
+        writer = csv.writer(response, delimiter=";")
+        writer.writerow(["title", "content", "important", "created_at", "updated_at", "is_done"])
+
+        for w in lst:
+            writer.writerow([
+                w.title,
+                w.content,
+                w.important,
+                w.created_at.isoformat(),
+                w.updated_at.isoformat(),
+                w.is_done or '',
+            ])
+
+        return response

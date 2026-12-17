@@ -1,7 +1,7 @@
 {% extends 'index.html' %}
 {% load static %}
 
-{% block title %}Задачи | Создать{% endblock %}
+{% block title %}Задачи | {% if object %}Редактировать{% else %}Создать{% endif %}{% endblock %}
 {% block css %}
   <link rel="stylesheet" href="{% static 'app_todo/css/todo.css' %}">
 {% endblock %}
@@ -10,7 +10,7 @@
   <div class="container">
     <div class="row">
       <div class="col pt-3">
-        <h1>Задачи и напоминания</h1>
+        <h1>{% if object %}Редактировать{% else %}Создать{% endif %} задачу</h1>
       </div>
     </div>
     <div class="row">
@@ -19,7 +19,7 @@
           <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{% url 'home:details' %}">Главная</a></li>
             <li class="breadcrumb-item"><a href="{% url 'todo:list' %}">Дела</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Создать</li>
+            <li class="breadcrumb-item active" aria-current="page">{% if object %}Редактировать{% else %}Создать{% endif %}</li>
           </ol>
         </nav>
       </div>
